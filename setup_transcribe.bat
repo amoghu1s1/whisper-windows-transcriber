@@ -16,7 +16,7 @@ if exist "%EXTRACT_DIR%\Release\whisper-cli.exe" (
     echo   Already extracted. Skipping.
 ) else (
     if not exist "%ZIP_PATH%" (
-        echo   Downloading whisper-cublas-12.4.0-bin-x64.zip (~460 MB)...
+        echo   Downloading whisper-cublas-12.4.0-bin-x64.zip [~460 MB]...
         curl -L --progress-bar -o "%ZIP_PATH%" "https://github.com/ggml-org/whisper.cpp/releases/download/v1.8.5/whisper-cublas-12.4.0-bin-x64.zip"
     )
     if exist "%ZIP_PATH%" (
@@ -40,7 +40,7 @@ echo   Done.
 echo [3/3] Checking for medium model...
 set MODEL_PATH=%MODELS_DIR%\ggml-medium.bin
 if not exist "%MODEL_PATH%" (
-    echo   Downloading ggml-medium.bin (~500 MB)...
+    echo   Downloading ggml-medium.bin [~1.5 GB]...
     echo   This happens once.
     curl -L --progress-bar -o "%MODEL_PATH%" "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-medium.bin"
     if exist "%MODEL_PATH%" (
@@ -54,13 +54,34 @@ if not exist "%MODEL_PATH%" (
     echo   Model already exists. Skipping.
 )
 
+set "BIN_OK= "
+set "MODEL_OK= "
+
+if exist "%EXTRACT_DIR%\Release\whisper-cli.exe" set "BIN_OK=x"
+if exist "%MODEL_PATH%" set "MODEL_OK=x"
+
 echo.
 echo ============================================
-echo  Setup complete!
+echo  Setup Status Checklist:
+echo ============================================
+echo  [%BIN_OK%] 1. whisper.cpp CUDA binaries
+echo  [%MODEL_OK%] 2. ggml-medium.bin Model file
 echo ============================================
 echo.
-echo To transcribe, drag an audio/video file onto:
-echo   transcribe.bat (simple)
-echo   transcribe.ps1 (advanced - supports model selection)
+
+if "%BIN_OK%%MODEL_OK%"=="xx" (
+    echo  ============================================
+    echo  🎉 SETUP SUCCESSFUL: Ready to transcribe!
+    echo  ============================================
+    echo.
+    echo  To transcribe, drag and drop an audio/video file onto:
+    echo    - transcribe.bat (simple)
+    echo    - transcribe.ps1 (advanced - model selector)
+) else (
+    echo  ============================================
+    echo  ❌ SETUP FAILED: Some components are missing.
+    echo  ============================================
+    echo  Please check the checklist above and try running setup again.
+)
 echo.
 pause

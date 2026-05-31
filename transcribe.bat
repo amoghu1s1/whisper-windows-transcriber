@@ -65,13 +65,18 @@ echo.
 
 if %ERRORLEVEL% equ 0 (
     echo.
-    echo ===== DONE! =====
-    echo SRT file: %DIR%%NAME%.srt
+    echo  ============================================
+    echo  🎉 TRANSCRIPTION SUCCESSFUL!
+    echo  ============================================
+    echo  SRT file: %DIR%%NAME%.srt
     echo.
-    echo Import this into Premiere: File ^> Import
+    echo  To import into Premiere: File -^> Import
+    echo  ============================================
 ) else (
     echo.
-    echo ERROR: Transcription failed ^(exit code %ERRORLEVEL%^)
+    echo  ============================================
+    echo  ❌ ERROR: Transcription failed ^(exit code: %ERRORLEVEL%^)
+    echo  ============================================
 )
 
 echo.
