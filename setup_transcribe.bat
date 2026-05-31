@@ -71,15 +71,15 @@ echo.
 
 if "%BIN_OK%%MODEL_OK%"=="xx" (
     echo  ============================================
-    echo  🎉 SETUP SUCCESSFUL: Ready to transcribe!
+    echo  SUCCESS: SETUP COMPLETE - Ready to transcribe!
     echo  ============================================
     echo.
     echo  To transcribe, drag and drop an audio/video file onto:
-    echo    - transcribe.bat (simple)
-    echo    - transcribe.ps1 (advanced - model selector)
+    echo    - transcribe.bat [simple]
+    echo    - transcribe.ps1 [advanced - model selector]
 ) else (
     echo  ============================================
-    echo  ❌ SETUP FAILED: Some components are missing.
+    echo  ERROR: SETUP FAILED - Some components are missing.
     echo  ============================================
     echo  Please check the checklist above and try running setup again.
 )

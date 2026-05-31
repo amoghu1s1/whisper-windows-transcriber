@@ -66,7 +66,7 @@ echo.
 if %ERRORLEVEL% equ 0 (
     echo.
     echo  ============================================
-    echo  🎉 TRANSCRIPTION SUCCESSFUL!
+    echo  SUCCESS: TRANSCRIPTION COMPLETE!
     echo  ============================================
     echo  SRT file: %DIR%%NAME%.srt
     echo.
@@ -75,7 +75,7 @@ if %ERRORLEVEL% equ 0 (
 ) else (
     echo.
     echo  ============================================
-    echo  ❌ ERROR: Transcription failed ^(exit code: %ERRORLEVEL%^)
+    echo  ERROR: Transcription failed ^(exit code: %ERRORLEVEL%^)
     echo  ============================================
 )
 
