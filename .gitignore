@@ -1,0 +1,17 @@
+# Exclude precompiled binaries and DLLs from whisper.cpp release
+/whisper.cpp/
+/whisper-cublas-*.zip
+
+# Exclude downloaded model files
+/models/
+
+# Exclude audio/video inputs and SRT outputs
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.mkv
+*.avi
+*.srt
+*.vtt
+*.txt
