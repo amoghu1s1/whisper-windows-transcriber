@@ -41,7 +41,7 @@ $ModelUrls = @{
 
 # Resolve file
 if (-not (Test-Path $FilePath)) {
-    Write-Host "❌ File not found: $FilePath" -ForegroundColor Red
+    Write-Host "[ERROR] File not found: $FilePath" -ForegroundColor Red
     Write-Host "`nDrag an audio/video file onto this script, or run:"
     Write-Host "  .\transcribe.ps1 <file> [model]`n"
     Read-Host "Press Enter to exit"
@@ -60,7 +60,7 @@ New-Item -ItemType Directory -Force -Path $WhisperDir | Out-Null
 # Check whisper binary
 $MainExe = Join-Path $WhisperDir "Release\whisper-cli.exe"
 if (-not (Test-Path $MainExe)) {
-    Write-Host "❌ whisper.cpp binary not found!" -ForegroundColor Red
+    Write-Host "[ERROR] whisper.cpp binary not found!" -ForegroundColor Red
     Write-Host "Expected at: $MainExe"
     Write-Host "`nMake sure you extracted the whisper-cublas zip into:"
     Write-Host "  $WhisperDir"
@@ -71,21 +71,27 @@ if (-not (Test-Path $MainExe)) {
 # Download model if needed
 $ModelFile = Join-Path $ModelsDir $ModelFiles[$Model]
 if (-not (Test-Path $ModelFile)) {
-    Write-Host "📥 Downloading $Model model (~$(if($Model -eq 'large' -or $Model -eq 'large-v3'){'3'}elseif($Model -eq 'medium'){'500'}elseif($Model -eq 'small'){'250'}elseif($Model -eq 'base'){'150'}else{'80'}) MB)..." -ForegroundColor Yellow
+    $sizeMB = if ($Model -eq 'large' -or $Model -eq 'large-v3') { '3000' }
+              elseif ($Model -eq 'medium') { '1500' }
+              elseif ($Model -eq 'small') { '460' }
+              elseif ($Model -eq 'base') { '140' }
+              else { '75' }
+              
+    Write-Host "[DOWNLOAD] Downloading $Model model (~$sizeMB MB)..." -ForegroundColor Yellow
     Write-Host "  This happens once and is cached for later use."
     $url = $ModelUrls[$Model]
     $wc = New-Object System.Net.WebClient
     $wc.DownloadFile($url, $ModelFile)
     if (-not (Test-Path $ModelFile)) {
-        Write-Host "❌ Model download failed!" -ForegroundColor Red
+        Write-Host "[ERROR] Model download failed!" -ForegroundColor Red
         Read-Host "Press Enter to exit"
         exit 1
     }
-    Write-Host "✅ Model downloaded!" -ForegroundColor Green
+    Write-Host "[SUCCESS] Model downloaded!" -ForegroundColor Green
 }
 
 Write-Host ""
-Write-Host "🎤 Transcribing with whisper.cpp (GPU)" -ForegroundColor Cyan
+Write-Host "[INFO] Transcribing with whisper.cpp (GPU)" -ForegroundColor Cyan
 Write-Host "   File:  $File" -ForegroundColor Gray
 Write-Host "   Model: $Model" -ForegroundColor Gray
 Write-Host "   GPU:   NVIDIA GeForce RTX 4050" -ForegroundColor Gray
@@ -98,18 +104,18 @@ $SrtPath = Join-Path $OutDir "$BaseName.srt"
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host ""
-    Write-Host "✅ Done!" -ForegroundColor Green
+    Write-Host "[SUCCESS] Done!" -ForegroundColor Green
     Write-Host "   SRT file: $SrtPath"
     Write-Host ""
-    Write-Host "📋 To import into Premiere:" -ForegroundColor Gray
-    Write-Host "   File → Import → select the .srt file" -ForegroundColor Gray
+    Write-Host "[INFO] To import into Premiere:" -ForegroundColor Gray
+    Write-Host "   File -> Import -> select the .srt file" -ForegroundColor Gray
     Write-Host "   Then drag the captions track onto your timeline" -ForegroundColor Gray
     
     # Try to open the folder
     Start-Process "explorer.exe" -ArgumentList "/select,`"$SrtPath`""
 } else {
     Write-Host ""
-    Write-Host "❌ Transcription failed (exit code: $LASTEXITCODE)" -ForegroundColor Red
+    Write-Host "[ERROR] Transcription failed (exit code: $LASTEXITCODE)" -ForegroundColor Red
     Read-Host "Press Enter to exit"
     exit 1
 }
